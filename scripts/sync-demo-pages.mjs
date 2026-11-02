@@ -224,6 +224,15 @@ function convertUvue(source, pageFile) {
             return output
         }
         let script = output.slice(end, closeIndex)
+        // 页面及本地子组件都生成成 .vue，仅同步导入后缀，不改模板和说明文案。
+        script = script.replace(/(\bfrom\s+)(['"])((?:\.{1,2}\/|@\/)[^'"\r\n]+)\.uvue\2/g,
+            (matched, from, quote, specifier) => from + quote + specifier + '.vue' + quote)
+        // UTSJSONObject 在 Vue3 中为普通对象，保留 getString 的字符串或 null 语义。
+        script = script.replace(/\b([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)\.getString\(\s*(['"])([^'"\r\n]+)\2\s*\)/g,
+            (matched, object, quote, key) => {
+                const access = object + '[' + quote + key + quote + ']'
+                return "(typeof " + access + " === 'string' ? " + access + ' : null)'
+            })
         script = stripUvueOnlyOptions(script)
         script = injectLifecycleImports(script, 0)
         output = output.slice(0, end) + script + output.slice(closeIndex)

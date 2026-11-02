@@ -343,6 +343,10 @@ export default [
                 "path": "pages/componentsD/agreement/agreement"
             },
             {
+                "title": "Audio音频",
+                "path": "pages/componentsD/audio/audio"
+            },
+            {
                 "title": "Barcode条形码",
                 "path": "pages/componentsD/barcode/barcode"
             },

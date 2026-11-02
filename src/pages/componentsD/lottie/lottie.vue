@@ -62,14 +62,14 @@
 					</view>
 				</view>
 
-				<text class="lottie-note">uni-app x（.uvue）端由原生 canvas 承载渲染；当前版本该端尚未接入 Lottie 引擎，会通过 statechange 的 error 类型给出提示。H5 / App-Vue / 微信小程序请使用 .vue 实现。</text>
+				<text class="lottie-note">uni-app x（.uvue）端由原生 canvas 承载 Lottie canvas 渲染器（无 DOM，不走 SVG 渲染器）。若当前端的 canvas 2D 覆盖度不足，会通过 statechange 的 error 类型给出具体缺失的 API 名称，不会静默白屏。H5 / App-Vue / 微信小程序请使用 .vue 实现（SVG 渲染）。</text>
 			</view>
 		</view>
 	</view>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import loadingData from '@/static/lottie/loading.json'
 
 const lottieRef = ref<any>(null)
@@ -80,9 +80,13 @@ const stageSize = ref(300)
 const loop = ref(true)
 const stateLog = ref<string[]>([])
 
-const stageStyle = (): string => {
-	return `width: ${stageSize.value}px; height: ${stageSize.value}px;`
-}
+// 舞台尺寸样式。uni-app x 的 :style 不接受函数引用，必须给出对象或字符串结果
+const stageStyle = computed((): UTSJSONObject => {
+	const style = {} as UTSJSONObject
+	style['width'] = stageSize.value.toString() + 'px'
+	style['height'] = stageSize.value.toString() + 'px'
+	return style
+})
 
 function onStateChange(event: any) {
 	const detail: any = event != null && event.detail != null ? event.detail : event

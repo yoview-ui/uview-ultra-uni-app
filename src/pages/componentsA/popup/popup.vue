@@ -169,7 +169,7 @@
 
 	function getMode(data?: UTSJSONObject | null): string {
 		if (data == null) return ''
-		const mode = data.getString('mode')
+		const mode = (typeof data['mode'] === 'string' ? data['mode'] : null)
 		return mode == null ? '' : mode
 	}
 

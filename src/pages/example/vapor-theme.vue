@@ -27,8 +27,8 @@
 </template>
 
 <script setup lang="ts">
-	import VaporThemeChild from './vapor-theme-child.uvue'
-	import VaporThemeChildIso from './vapor-theme-child-iso.uvue'
+	import VaporThemeChild from './vapor-theme-child.vue'
+	import VaporThemeChildIso from './vapor-theme-child-iso.vue'
 
 	// 预演 up-root 的主题注入方式：根节点 :style 绑定变量表 UTSJSONObject
 	const lightVars = {
@@ -46,7 +46,7 @@
 	const switchLabel = ref('当前色: #3c9cff(蓝)')
 
 	function toggleVars() {
-		if (pageVars.value.getString('--t4-color') == '#3c9cff') {
+		if ((typeof pageVars.value['--t4-color'] === 'string' ? pageVars.value['--t4-color'] : null) == '#3c9cff') {
 			pageVars.value = darkVars
 			switchLabel.value = '当前色: #7c4dff(紫)'
 		} else {
